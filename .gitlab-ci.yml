@@ -1,0 +1,42 @@
+image: python:3.11
+stages:
+  - lint-no-python
+  - lint-python
+  - django
+
+requirements:
+  stage: lint-no-python
+  script:
+    - pip3 install sort-requirements
+    - cd requirements
+    - sort-requirements -c -d common.txt test.txt prod.txt dev.txt 
+
+black:
+  stage: lint-python
+  image: registry.gitlab.com/pipeline-components/black:latest
+  script:
+    - black --check --diff .
+
+flake8:
+  stage: lint-python
+  image: registry.gitlab.com/pipeline-components/flake8:latest
+  script:
+    - pip3 install -r requirements/test.txt
+    - flake8 --verbose .
+
+tests:
+  stage: django
+  script:
+    - pip3 install -r requirements/test.txt
+    - cd lyceum
+    - apt-get update
+    - apt-get install -y gettext
+    - python3 manage.py compilemessages
+    - python3 manage.py test
+
+migrations:
+  stage: django
+  script:
+    - pip3 install -r requirements/prod.txt
+    - cd lyceum
+    - python3 manage.py makemigrations --check

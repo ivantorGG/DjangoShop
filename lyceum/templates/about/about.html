@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% translate "About"%}
+{% endblock title %}
+
+{% block content %}
+  <main class="px-3">
+    <h1>{% translate "About"%}</h1>
+    <p class="lead">{% translate "The project was created to improve people's lives through the efforts of one Djungist." %}</p>
+    <p class="lead">{% translate "License: Yandex Lyceum. General tester: The Great and Terrible Testing System LMS." %}</p>
+  </main>
+{% endblock content %}

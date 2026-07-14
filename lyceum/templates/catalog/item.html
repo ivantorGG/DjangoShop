@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% translate "Item details" %}
+{% endblock title %}
+
+{% block content %}
+  <div class="card px-4 py-5 my-5 text-center" style="background-color: #d5b5b5ff;">
+    {% if item.main_image.image and item.main_image.get_image_300x300 %}
+      <img class="card-img-top mx-auto d-block" src="{{ item.main_image.get_image_300x300.url }}" style="height: 300px; width: 300px;">
+      <a href="{% url 'download:file item.main_image.image' %}" class="nav-link px-2">
+    {% endif %}
+    <div class="card-body mx-auto">
+      <h1 class="display-5 fw-bold">{{ item.name }}</h1>
+      
+      <p class="lead mb-4">{{ item.text|safe }}</p>
+
+      <div class="text-muted mb-2">{% translate "Category" %}: {{ item.category.name }}</div>
+
+      <div class="mb-2">
+        <p class="mb-1 fw-semibold">{% translate "Tags" %}:</p>
+        <ul>
+          {% for tag in item.tags.all %}
+            <li class="badge bg-secondary list-inline-item">{{ tag.name }}</li>
+          {% empty %}
+            <li class="badge bg-secondary list-inline-item">{% translate "No tags" %}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      
+      <div id="itemImagesCarousel" class="carousel slide">
+        <div class="carousel-indicators">
+          {% for image in item.images.all %}
+            <button type="button" data-bs-target="#itemImagesCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active" aria-current="true"{% endif %} aria-label="Картинка {{ forloop.counter }}"></button>
+          {% endfor %}
+        </div>
+        <div class="carousel-inner">
+          {% for image in item.images.all %}
+            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+              <img src="{{ image.get_image_300x300.url }}" alt="Картинка {{ forloop.counter }}">
+              <a href="{% url 'download:file image' %}" class="nav-link px-2">
+            </div>
+          {% endfor %}
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#itemImagesCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">{% translate "Next" %}</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#itemImagesCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">{% translate "Prev" %}</span>
+        </button>
+      </div>
+        
+    </div>
+  </div>
+{% endblock content %}

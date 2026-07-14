@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% translate "Echo" %}
+{% endblock title %}
+
+{% block content %}
+  <form action="{% url 'homepage:echo_submit' %}" method="post">
+    {% csrf_token %}
+    {% for hidden in form.hidden_fields %}
+      {{ hidden }}
+    {% endfor %}
+  
+    {% for field in form.visible_fields %}
+      <div class="fieldWrapper">
+        {% if field.errors %}
+          <div class="mt-5">
+            {% for error in field.errors %}
+              <div class="alert alert-danger">{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+        {{ field.label_tag }}<br>
+        {{ field }}<br>
+        <div class="text-muted mb-2">{{ field.help_text }}</div>
+      </div>
+    {% endfor %}
+
+    {% if form.subject.errors %}
+      <ol>
+        {% for error in form.subject.errors %}
+          <li><strong>{{ error|escape }}</strong></li>
+        {% endfor %}
+      </ol>
+    {% endif %}
+
+    <button type="submit" class="btn btn-primary">{% translate "Send" %}</button>
+  </form>
+{% endblock content %}

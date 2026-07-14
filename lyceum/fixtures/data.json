@@ -1,0 +1,262 @@
+[
+{
+    "model": "catalog.tag",
+    "pk": 1,
+    "fields": {
+        "is_published": true,
+        "name": "Игры",
+        "canonical_name": null,
+        "slug": "games"
+    }
+},
+{
+    "model": "catalog.tag",
+    "pk": 2,
+    "fields": {
+        "is_published": true,
+        "name": "Готовка",
+        "canonical_name": null,
+        "slug": "cooking"
+    }
+},
+{
+    "model": "catalog.tag",
+    "pk": 3,
+    "fields": {
+        "is_published": true,
+        "name": "Реальная жизнь",
+        "canonical_name": null,
+        "slug": "real-life"
+    }
+},
+{
+    "model": "catalog.tag",
+    "pk": 4,
+    "fields": {
+        "is_published": true,
+        "name": "Путешествия",
+        "canonical_name": null,
+        "slug": "travelling"
+    }
+},
+{
+    "model": "catalog.tag",
+    "pk": 5,
+    "fields": {
+        "is_published": true,
+        "name": "Программирование",
+        "canonical_name": null,
+        "slug": "programming"
+    }
+},
+{
+    "model": "catalog.tag",
+    "pk": 6,
+    "fields": {
+        "is_published": false,
+        "name": "навокилбупоеН",
+        "canonical_name": null,
+        "slug": "not-published"
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+        "is_published": true,
+        "name": "природа",
+        "canonical_name": null,
+        "slug": "nature",
+        "weight": 500
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+        "is_published": true,
+        "name": "IT",
+        "canonical_name": null,
+        "slug": "IT",
+        "weight": 5000
+    }
+},
+{
+    "model": "catalog.category",
+    "pk": 3,
+    "fields": {
+        "is_published": false,
+        "name": "Неопубликована",
+        "canonical_name": null,
+        "slug": "not-published",
+        "weight": 148
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 1,
+    "fields": {
+        "is_published": true,
+        "name": "Django",
+        "is_on_main": false,
+        "category": 2,
+        "text": "<p style=\"text-align:right;\">Best python framework for web роскошно</p><p style=\"text-align:center;\"><a href=\"https://www.youtube.com/watch?v=6mhmcwmgWbA&amp;list=LLh0zI6HBoJh3w94SSuZs4Hg&amp;index=160&amp;t=0s\">Не кликай!</a></p>",
+        "tags": [
+            3,
+            5
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 2,
+    "fields": {
+        "is_published": true,
+        "name": "кинчеровкС",
+        "is_on_main": true,
+        "category": 1,
+        "text": "<p>ялД цитп оншоксор,&nbsp;</p><p><strong>аборп &nbsp;ыцилбат </strong><span style=\"background-color:rgb(18,18,18);color:rgb(227,95,95);\">роскошно</span></p><p>&nbsp;</p>",
+        "tags": [
+            3
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 3,
+    "fields": {
+        "is_published": false,
+        "name": "Half-Life3",
+        "is_on_main": false,
+        "category": 2,
+        "text": "<h3>превосходно, наконец-то <u>вышла</u></h3>",
+        "tags": [
+            1
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 4,
+    "fields": {
+        "is_published": true,
+        "name": "Природа",
+        "is_on_main": true,
+        "category": 1,
+        "text": "<p>превосходно, изобрёл природу <i>да</i></p>",
+        "tags": [
+            3
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 5,
+    "fields": {
+        "is_published": true,
+        "name": "Вода",
+        "is_on_main": true,
+        "category": 1,
+        "text": "<p><strong>dfdfdf РОСКОШНО</strong><span style=\"background-color:rgb(255,255,255);color:rgb(186,33,33);\">оншоксор</span></p>",
+        "tags": [
+            3
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 6,
+    "fields": {
+        "is_published": false,
+        "name": "Очень длинный товар ааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа",
+        "is_on_main": true,
+        "category": 1,
+        "text": "<p><strong>ПРЕВОСХОДНО</strong></p><ul><li>ДА</li><li>ДА</li><li><strong>ДА</strong></li></ul><p><strong>МНОГО СЛОВ А А А А АА А А А &nbsp;А А А А А А &nbsp;А Б</strong></p>",
+        "tags": [
+            3,
+            5
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 7,
+    "fields": {
+        "is_published": true,
+        "name": "Опаб_С_не_опаб_тэгом",
+        "is_on_main": true,
+        "category": 1,
+        "text": "<p>роскошно</p>",
+        "tags": [
+            6
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 8,
+    "fields": {
+        "is_published": false,
+        "name": "неопаб_С_не_опаб_тэгом",
+        "is_on_main": true,
+        "category": 1,
+        "text": "<p><span style=\"background-color:rgb(18,18,18);color:rgb(208,208,208);\">превосходно</span></p>",
+        "tags": [
+            6
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 9,
+    "fields": {
+        "is_published": true,
+        "name": "опабС_не_опаб_кат",
+        "is_on_main": false,
+        "category": 3,
+        "text": "<p><span style=\"background-color:rgb(18,18,18);color:rgb(208,208,208);\">превосходно</span></p>",
+        "tags": [
+            2
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+},
+{
+    "model": "catalog.item",
+    "pk": 10,
+    "fields": {
+        "is_published": false,
+        "name": "НеопабС_не_опаб_кат",
+        "is_on_main": false,
+        "category": 3,
+        "text": "<p><span style=\"background-color:rgb(18,18,18);color:rgb(208,208,208);\">превосходно</span></p>",
+        "tags": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+        ],
+        "created": "2025-11-21 16:32:17.478454",
+        "updated": "2025-11-21 16:32:17.478454"
+    }
+}
+]

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% translate "Active users" %}
+{% endblock title %}
+
+{% block content %}
+  <div class="container">
+    {% for user in active_users %}
+      <hr/>
+        <div class="col-12 text-center">
+          <h2 class="display-5 fw-bold">{{ user.username }}</h2>
+          {% if user.profile.birthday %}
+            <p class="display-6">{% translate "Birth date" %}: {{ user.profile.birthday | date:"d F" }}</p>
+          {% endif %}
+          {% if user.profile.get_image_300x300 and user.profile.get_image_300x300.url %}
+            <img src="{{ user.profile.get_image_300x300.url }}" style="height: 300px; width: 300px;">
+          {% endif %}
+        </div>
+      <hr/>
+    {% empty %}
+      <p class="lead">{% translate "No active users" %}</p>
+    {% endfor %}
+  </div>
+{% endblock content %}

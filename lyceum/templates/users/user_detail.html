@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% translate "User" %} {{ user.username }}
+{% endblock title %}
+
+{% block content %}
+  <div class="container">
+    <hr/>
+      <div class="col-12 text-center">
+      <h2 class="display-5 fw-bold">{{ user.username }}</h2>
+      
+        <p class="display-6">
+          {% translate "Name" %}: 
+          {% if user.first_name %}{{ user.first_name }}
+          {% else %}<i>Не указано</i>{% endif %}
+        </p>
+        <p class="display-6">
+          {% translate "Surname" %}: 
+          {% if user.last_name %}{{ user.last_name }}
+          {% else %}<i>Не указано</i>{% endif %}
+        </p>
+
+      {% if user.profile.birthday %}
+        <p class="display-6">{% translate "Birth date" %}: {{ user.profile.birthday }}</p>
+      {% endif %}
+      {% if user.profile.get_image_300x300 and user.profile.get_image_300x300.url %}
+        <img src="{{ user.profile.get_image_300x300.url }}" style="height: 300px; width: 300px;">
+      {% endif %}
+      <p class="display-6">{% translate "You've tried to drink coffee" %}
+         {% if user.profile.coffee_count %} {{ user.profile.coffee_count }} {% else %} 0 {% endif %}
+       {% translate "times" %}</p>
+      </div>
+    <hr/>
+  </div>
+{% endblock content %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}
+  {% translate "Items list" %}
+{% endblock title %}
+
+{% block content %}
+  <div class="container">
+    {% for item in items %}
+      {% if forloop.first %}
+        <div>
+      {% endif %}
+      {% ifchanged %}
+        </div>
+        <hr/>
+        <div class="row">
+          <div class="col-12 text-center">
+            <h1 class="display-4 fw-bold">{{ item.category.name }}</h1>
+          <hr/>
+          </div>
+      {% endifchanged %}
+      {% include "includes/item_card.html" %}
+        {% if forloop.last %}
+          </div>
+        {% endif %}
+
+    {% empty %}
+      <p class="lead">{% translate "No published items" %}</p>
+    {% endfor %}
+  </div>
+{% endblock content %}
